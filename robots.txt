@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://creatorconstructionddn-ops.github.io/creator-construction/sitemap.xml
