@@ -25,8 +25,11 @@ jobs:
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          cp index.html robots.txt sitemap.xml .nojekyll _site/
+          cp index.html _site/
           cp -r css js images _site/
+          for f in robots.txt sitemap.xml .nojekyll; do
+            [ -f "$f" ] && cp "$f" _site/
+          done
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
