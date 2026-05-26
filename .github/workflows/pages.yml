@@ -1,7 +1,7 @@
-# GitHub Pages: har push par site auto-deploy
-# Pehli baar: repo Settings → Pages → Source = GitHub Actions
+# Static site → gh-pages branch (Settings mein branch select karna hota hai)
+# Settings → Pages → Deploy from a branch → gh-pages → / (root)
 
-name: Deploy to GitHub Pages
+name: Deploy website
 
 on:
   push:
@@ -9,9 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -20,28 +18,20 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Prepare site folder
+        run: |
+          mkdir -p _site
+          cp index.html robots.txt sitemap.xml .nojekyll _site/
+          cp -r css js images _site/
 
-      - name: Upload site files
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: |
-            index.html
-            css
-            js
-            images
-            robots.txt
-            sitemap.xml
-            .nojekyll
-
-      - name: Deploy to Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./_site
+          force_orphan: true

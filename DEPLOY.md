@@ -35,22 +35,30 @@ git push -u origin main
 
 Images compress ho chuki hain; catalog PDF ~5 MB hai — GitHub limit se kam hai.
 
-## GitHub Pages ON karo (sirf ek baar)
+## GitHub Pages ON karo (sirf ek baar — zaroori)
+
+Pehle CI chalao (push ho chuka ho to **Actions** → **Deploy website** → **Re-run**).
+
+Phir Pages setting:
 
 1. Kholo: https://github.com/creatorconstructionddn-ops/creator-construction/settings/pages
-2. **Build and deployment** → **Source**: **GitHub Actions** (Deploy from a branch mat chuno)
-3. Wapas **Actions** tab → workflow **Deploy to GitHub Pages** → pehla run green ho
-4. Site URL (2–3 min):
+2. **Build and deployment** → **Source**: **Deploy from a branch**
+3. **Branch**: `gh-pages` → folder **`/ (root)`** → **Save**
+4. 1–2 minute wait — site:
 
    **https://creatorconstructionddn-ops.github.io/creator-construction/**
 
-Har `git push` ke baad CI automatically deploy karega (`.github/workflows/pages.yml`).
+Har `git push` on `main` → CI `gh-pages` branch update karega → site refresh.
 
-### CI fail ho to check karo
+### Purana error (`configure-pages` / Not Found)
 
-- Settings → Pages → Source = **GitHub Actions**
-- Actions tab mein error log kholo
-- Repo **public** hona chahiye (free Pages ke liye)
+Matlab Pages **GitHub Actions** mode par set tha lekin enable nahi tha. Ab workflow **`gh-pages` branch** use karta hai — upar wale 4 steps follow karo.
+
+### CI fail ho to
+
+- Repo **public** ho
+- Actions tab → **Deploy website** → error log
+- `gh-pages` branch ban chuki ho (Actions green ke baad **Code** → branch dropdown)
 
 ## Custom domain (optional)
 

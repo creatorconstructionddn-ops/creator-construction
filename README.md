@@ -1,6 +1,6 @@
 # Creator Construction
 
-[![Deploy Pages](https://github.com/creatorconstructionddn-ops/creator-construction/actions/workflows/pages.yml/badge.svg)](https://github.com/creatorconstructionddn-ops/creator-construction/actions/workflows/pages.yml)
+[![Deploy website](https://github.com/creatorconstructionddn-ops/creator-construction/actions/workflows/pages.yml/badge.svg)](https://github.com/creatorconstructionddn-ops/creator-construction/actions/workflows/pages.yml)
 
 Static portfolio for **Creator Construction & Developers**, Dehradun.
 
