@@ -1,3 +1,6 @@
+# GitHub Pages: har push par site auto-deploy
+# Pehli baar: repo Settings → Pages → Source = GitHub Actions
+
 name: Deploy to GitHub Pages
 
 on:
@@ -21,16 +24,24 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload site
+      - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: |
+            index.html
+            css
+            js
+            images
+            robots.txt
+            sitemap.xml
+            .nojekyll
 
-      - name: Deploy
+      - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4

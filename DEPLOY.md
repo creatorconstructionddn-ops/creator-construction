@@ -35,13 +35,22 @@ git push -u origin main
 
 Images compress ho chuki hain; catalog PDF ~5 MB hai — GitHub limit se kam hai.
 
-## GitHub Pages ON karo
+## GitHub Pages ON karo (sirf ek baar)
 
-1. Repo kholo → **Settings** → **Pages**
-2. **Build and deployment**:
-   - Source: **GitHub Actions** (workflow file already included)
-3. Push ke baad 2–3 minute mein site live:
-   - `https://AAPKA-USERNAME.github.io/creator-construction/`
+1. Kholo: https://github.com/creatorconstructionddn-ops/creator-construction/settings/pages
+2. **Build and deployment** → **Source**: **GitHub Actions** (Deploy from a branch mat chuno)
+3. Wapas **Actions** tab → workflow **Deploy to GitHub Pages** → pehla run green ho
+4. Site URL (2–3 min):
+
+   **https://creatorconstructionddn-ops.github.io/creator-construction/**
+
+Har `git push` ke baad CI automatically deploy karega (`.github/workflows/pages.yml`).
+
+### CI fail ho to check karo
+
+- Settings → Pages → Source = **GitHub Actions**
+- Actions tab mein error log kholo
+- Repo **public** hona chahiye (free Pages ke liye)
 
 ## Custom domain (optional)
 

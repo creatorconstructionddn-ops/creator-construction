@@ -1,12 +1,11 @@
-# Creator Construction — Website
+# Creator Construction
+
+[![Deploy Pages](https://github.com/creatorconstructionddn-ops/creator-construction/actions/workflows/pages.yml/badge.svg)](https://github.com/creatorconstructionddn-ops/creator-construction/actions/workflows/pages.yml)
 
 Static portfolio for **Creator Construction & Developers**, Dehradun.
 
-## Live site
-
-After GitHub Pages setup: `https://YOUR-USERNAME.github.io/creator-construction/`
-
-See **[DEPLOY.md](DEPLOY.md)** for step-by-step Hindi instructions.
+**Live:** https://creatorconstructionddn-ops.github.io/creator-construction/  
+Setup / CI: **[DEPLOY.md](DEPLOY.md)**
 
 ## Features
 
