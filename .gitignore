@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+.cursor/
+
+# Duplicate PDF (use catalog.pdf only)
+images/CCD Profile.pdf
